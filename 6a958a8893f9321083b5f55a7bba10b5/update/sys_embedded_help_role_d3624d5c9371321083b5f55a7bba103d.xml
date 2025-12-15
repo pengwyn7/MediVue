@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_1604535_medivue.hospital_staff" name="x_1604535_medivue.hospital_staff">9c6209189371321083b5f55a7bba1088</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 16:19:44</sys_created_on>
+        <sys_id>d3624d5c9371321083b5f55a7bba103d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>9c6209189371321083b5f55a7bba1088</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_embedded_help_role_d3624d5c9371321083b5f55a7bba103d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 16:19:44</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

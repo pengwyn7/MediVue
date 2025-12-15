@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="ac73085893b9721083b5f55a7bba1028" label="Medication Order" max_length="40" name="x_1604535_medivue_medication_order" type="collection">
+        <element choice="3" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
+                <element inactive_on_update="false" label="Dispensed" sequence="1" value="dispensed"/>
+                <element inactive_on_update="false" label="Active" sequence="2" value="active"/>
+                <element inactive_on_update="false" label="Discontinued" sequence="4" value="discontinued"/>
+                <element inactive_on_update="false" label="Pending" sequence="0" value="pending"/>
+            </choice>
+        </element>
+        <element label="Appointment" max_length="32" name="appointment" reference="x_1604535_medivue_appointment_request" type="reference"/>
+        <element label="Patient" max_length="32" name="patient" reference="x_1604535_medivue_patient" type="reference"/>
+        <element label="Start Date" max_length="40" name="start_date" type="glide_date"/>
+        <element label="Prescribing Doctor" max_length="32" name="prescribing_doctor" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element label="Dosage Amount" max_length="40" name="dosage_amount" type="string"/>
+        <element label="Notes" max_length="40" name="notes" type="string"/>
+        <element label="Medical Record" max_length="32" name="medical_record" reference="x_1604535_medivue_medical_record" type="reference"/>
+        <element label="Medication Name" max_length="40" name="medication_name" type="string"/>
+        <element label="End Date" max_length="40" name="end_date" type="glide_date"/>
+        <index name="index">
+            <element name="appointment"/>
+        </index>
+        <index name="index2">
+            <element name="medical_record"/>
+        </index>
+        <index name="index3">
+            <element name="patient"/>
+        </index>
+        <index name="index4">
+            <element name="prescribing_doctor"/>
+        </index>
+    </element>
+</database>

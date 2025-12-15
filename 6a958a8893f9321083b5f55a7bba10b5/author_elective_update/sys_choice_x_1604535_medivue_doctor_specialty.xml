@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="specialty" table="x_1604535_medivue_doctor" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>specialty</element>
+            <name>x_1604535_medivue_doctor</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>specialty</sys_name>
+            <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+            <sys_update_name>sys_choice_x_1604535_medivue_doctor_specialty</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Dentistry</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>0</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>dentistry</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Family Medicine</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>family_medicine</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>General Surgery</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>general_surgery</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Internal Medicine</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>internal_medicine</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Ophtalmology</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>ophtalmology</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Pediatrics</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>pediatrics</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Orthopedics</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>6</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>orthopedics</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Obstetrics &amp; Gynecology</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>7</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>obstetrics_gynecology</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Urology</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>8</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>urology</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Radiology - Radiation Oncology</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>9</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>radiology_radiation_oncology</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>EENT</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>10</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>eent</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Thoracic &amp; Cardiovascular</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>11</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>thoracic_cardiovascular</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Plastic &amp; Reconstructive Surgery</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>12</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>plastic_reconstructive_surgery</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Peripheral Vascular &amp; Transplant</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>13</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>peripheral_vascular_transplant</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>specialty</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Neuro-Surgery</label>
+            <language>en</language>
+            <name>x_1604535_medivue_doctor</name>
+            <sequence>14</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-09 11:20:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-09 11:20:34</sys_updated_on>
+            <value>neuro_surgery</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($scope, $timeout, $window) {
+  var c = this;
+  c.showPassword = false;
+  c.showConfirmPassword = false;
+  
+  c.togglePassword = function(field) {
+    if(field === 'pwd') c.showPassword = !c.showPassword;
+    if(field === 'confirm') c.showConfirmPassword = !c.showConfirmPassword;
+  };
+
+  c.register = function() {
+    c.error = '';
+    c.success = '';
+    
+    // Basic Client Validation
+    if (c.data.password !== c.confirmPassword) {
+      c.error = "Passwords do not match.";
+      return;
+    }
+    
+    if (!c.agreeTerms) {
+      c.error = "You must agree to the Terms of Service.";
+      return;
+    }
+
+    c.registering = true;
+    
+    c.server.get({
+      action: 'register',
+      formData: c.data
+    }).then(function(r) {
+      c.registering = false;
+      if (r.data.success) {
+        c.success = "Account created successfully! Redirecting to login...";
+        // Wait 1.5s then redirect to login
+        $timeout(function() {
+          $window.location.href = '?id=medivue'; // Back to login page
+        }, 1500);
+      } else {
+        c.error = r.data.message || "Registration failed. Please try again.";
+      }
+    });
+  };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Container */
+.medivue-register-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Source Sans Pro', sans-serif;
+  color: #333;
+}
+
+/* Logo */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #5AA7A7, #96D7C6);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 4px 6px rgba(90, 167, 167, 0.2);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #5AA7A7;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+}
+
+/* Headings */
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.page-sub {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+/* Form Layout */
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.col-half {
+  flex: 1;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.custom-input {
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  padding-left: 45px; /* Space for icon */
+  padding-right: 15px;
+  font-size: 15px;
+  background-color: #fcfcfc;
+  transition: all 0.2s;
+  box-shadow: none;
+  width: 100%;
+}
+
+/* Specific adjustment for inputs without icons if any, 
+   but design shows icons mostly. Last Name usually no icon in some designs, 
+   but let's keep consistent padding or remove icon class if needed. */
+#lastName {
+  padding-left: 15px; /* No icon for last name in design usually */
+}
+
+.custom-input:focus {
+  border-color: #5AA7A7;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(90, 167, 167, 0.1);
+}
+
+.custom-input::placeholder {
+  color: #aaa;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 16px;
+}
+
+.input-eye {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  cursor: pointer;
+}
+
+.input-eye:hover {
+  color: #5AA7A7;
+}
+
+/* Checkbox */
+.checkbox-group {
+  margin-top: 5px;
+  margin-bottom: 25px;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  font-size: 14px;
+  color: #555;
+  user-select: none;
+}
+
+.custom-checkbox input {
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  height: 18px;
+  width: 18px;
+  min-width: 18px; /* Prevent shrinking */
+  background-color: #fff;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  margin-right: 10px;
+  margin-top: 2px;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: #333;
+  border-color: #333;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.custom-checkbox .checkmark:after {
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.chk-text a {
+  color: #5AA7A7;
+  text-decoration: none;
+}
+
+/* Register Button */
+.register-btn {
+  background-color: #5AA7A7;
+  border: none;
+  height: 48px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+  margin-bottom: 30px;
+}
+
+.register-btn:hover:not(:disabled) {
+  background-color: #498d8d;
+}
+
+.register-btn:disabled {
+  background-color: #a0cece;
+  cursor: not-allowed;
+}
+
+/* Login Footer */
+.login-footer {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.login-footer a {
+  color: #5AA7A7;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Legal Footer */
+.legal-footer {
+  text-align: center;
+  font-size: 11px;
+  color: #999;
+  line-height: 1.5;
+}
+
+/* Alerts */
+.alert {
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 10px 15px;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>medivue_register_form</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>MediVue Register Form</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  if (input && input.action === 'register') {
+    var formData = input.formData;
+    data.success = false;
+    
+    // Server-side validation
+    if (!formData.email || !formData.password || !formData.firstName || !formData.lastName) {
+      data.message = "All fields are required.";
+      return;
+    }
+
+    // Check if user exists
+    var checkUser = new GlideRecord('sys_user');
+    checkUser.addQuery('email', formData.email);
+    checkUser.addQuery('user_name', formData.email); // Using email as username
+    checkUser.setLimit(1);
+    checkUser.query();
+    if (checkUser.next()) {
+      data.message = "An account with this email already exists.";
+      return;
+    }
+
+    try {
+      // 1. Create sys_user
+      var user = new GlideRecord('sys_user');
+      user.initialize();
+      user.user_name = formData.email;
+      user.first_name = formData.firstName;
+      user.last_name = formData.lastName;
+      user.email = formData.email;
+      user.mobile_phone = formData.phone;
+      user.active = true;
+      user.setDisplayValue('password', formData.password); // Note: Requires permission in scoped app
+      var userSysId = user.insert();
+
+      if (userSysId) {
+        // 2. Assign Patient Role
+        var role = new GlideRecord('sys_user_role');
+        if (role.get('name', 'x_1604535_medivue_patient')) {
+          var grRole = new GlideRecord('sys_user_has_role');
+          grRole.initialize();
+          grRole.user = userSysId;
+          grRole.role = role.sys_id;
+          grRole.insert();
+        }
+
+        // 3. Create Patient Profile
+        var patient = new GlideRecord('x_1604535_medivue_patient');
+        patient.initialize();
+        patient.user = userSysId;
+        patient.first_name = formData.firstName;
+        patient.last_name = formData.lastName;
+        patient.email = formData.email;
+        patient.primary_contact = formData.phone; // Adjust field name if 'phone' or 'mobile_phone'
+        patient.insert();
+
+        data.success = true;
+      } else {
+        data.message = "Failed to create user account.";
+      }
+    } catch (e) {
+      data.message = "Error: " + e.message;
+      gs.error("MediVue Registration Error: " + e.message);
+    }
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 19:04:21</sys_created_on>
+        <sys_id>524b33b49371761083b5f55a7bba1028</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>MediVue Register Form</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sp_widget_524b33b49371761083b5f55a7bba1028</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 19:39:03</sys_updated_on>
+        <template><![CDATA[<div class="medivue-register-container">
+  
+  <!-- Header / Logo -->
+  <div class="register-header">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <i class="fa fa-plus"></i>
+      </div>
+      <div class="logo-text">
+        <span class="brand-name">MediVue</span>
+        <span class="brand-sub">Hospital Management</span>
+      </div>
+    </div>
+    
+    <h1 class="page-title">Create Account</h1>
+    <p class="page-sub">Join MediVue to access comprehensive healthcare management</p>
+  </div>
+
+  <!-- Register Form -->
+  <form class="register-form" ng-submit="c.register()">
+    
+    <!-- Name Row -->
+    <div class="form-row">
+      <div class="form-group col-half">
+        <label for="firstName">First Name</label>
+        <div class="input-wrapper">
+          <i class="fa fa-user-o input-icon"></i>
+          <input type="text" id="firstName" 
+                 class="form-control custom-input" 
+                 placeholder="John"
+                 ng-model="c.data.firstName" required>
+        </div>
+      </div>
+      <div class="form-group col-half">
+        <label for="lastName">Last Name</label>
+        <div class="input-wrapper">
+          <input type="text" id="lastName" 
+                 class="form-control custom-input" 
+                 placeholder="Smith"
+                 ng-model="c.data.lastName" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <div class="input-wrapper">
+        <i class="fa fa-envelope-o input-icon"></i>
+        <input type="email" id="email" 
+               class="form-control custom-input" 
+               placeholder="john.smith@email.com"
+               ng-model="c.data.email" required>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <div class="input-wrapper">
+        <i class="fa fa-phone input-icon"></i>
+        <input type="tel" id="phone" 
+               class="form-control custom-input" 
+               placeholder="(555) 123-4567"
+               ng-model="c.data.phone" required>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-wrapper">
+        <i class="fa fa-lock input-icon"></i>
+        <input type="{{c.showPassword ? 'text' : 'password'}}" id="password" 
+               class="form-control custom-input" 
+               placeholder="Create a strong password"
+               ng-model="c.data.password" required>
+        <i class="fa input-eye" 
+           ng-class="c.showPassword ? 'fa-eye-slash' : 'fa-eye'"
+           ng-click="c.togglePassword('pwd')"></i>
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="input-wrapper">
+        <i class="fa fa-lock input-icon"></i>
+        <input type="{{c.showConfirmPassword ? 'text' : 'password'}}" id="confirmPassword" 
+               class="form-control custom-input" 
+               placeholder="Re-enter your password"
+               ng-model="c.confirmPassword" required>
+        <i class="fa input-eye" 
+           ng-class="c.showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"
+           ng-click="c.togglePassword('confirm')"></i>
+      </div>
+    </div>
+
+    <!-- Terms -->
+    <div class="form-group checkbox-group">
+      <label class="custom-checkbox">
+        <input type="checkbox" ng-model="c.agreeTerms" required>
+        <span class="checkmark"></span>
+        <span class="chk-text">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+      </label>
+    </div>
+
+    <!-- Error/Success Messages -->
+    <div ng-if="c.error" class="alert alert-danger">{{c.error}}</div>
+    <div ng-if="c.success" class="alert alert-success">{{c.success}}</div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary btn-block register-btn" ng-disabled="c.registering">
+      <span ng-if="!c.registering">Create Account <i class="fa fa-arrow-right ml-2"></i></span>
+      <span ng-if="c.registering"><i class="fa fa-spinner fa-spin"></i> Creating...</span>
+    </button>
+  </form>
+
+  <!-- Login Footer -->
+  <div class="login-footer">
+    <p>Already have an account? <a href="?id=medivue_patient_login">Sign in</a></p>
+  </div>
+  
+   <!-- Legal Footer -->
+  <div class="legal-footer">
+    <p>Protected by industry-standard encryption</p>
+    <p>&copy; 2025 MediVue. All rights reserved.</p>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>524b33b49371761083b5f55a7bba1028</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 19:04:21</sys_created_on>
+        <sys_id>da4b33b49371761083b5f55a7bba102c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 19:04:21</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

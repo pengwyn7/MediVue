@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="32e7809093f9721083b5f55a7bba10aa" label="Laboratory Order" max_length="40" name="x_1604535_medivue_laboratory_order" type="collection">
+        <element label="Patient" mandatory="true" max_length="32" name="patient" reference="x_1604535_medivue_patient" type="reference"/>
+        <element label="Results Attachment" max_length="40" name="results_attachment" type="file_attachment"/>
+        <element label="Medical Record" max_length="32" name="medical_record" reference="x_1604535_medivue_medical_record" type="reference"/>
+        <element label="Ordering Doctor" mandatory="true" max_length="32" name="ordering_doctor" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element label="Test Type" mandatory="true" max_length="40" name="test_type" type="string"/>
+        <element label="Instructions" max_length="40" name="instructions" type="string"/>
+        <element label="Appointment" max_length="32" name="appointment" reference="x_1604535_medivue_appointment_request" type="reference"/>
+        <element label="Collection Deadline" max_length="40" name="collection_deadline" type="glide_date_time"/>
+        <element choice="3" label="Result Status" max_length="40" name="result_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Abnormal" sequence="4" value="abnormal"/>
+                <element inactive_on_update="false" label="Processing" sequence="2" value="processing"/>
+                <element inactive_on_update="false" label="Ordered" sequence="0" value="ordered"/>
+                <element inactive_on_update="false" label="Available" sequence="3" value="available"/>
+                <element inactive_on_update="false" label="Collected" sequence="1" value="collected"/>
+            </choice>
+        </element>
+        <element label="Result Summary" max_length="40" name="result_summary" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Date Received" max_length="40" name="u_glide_date_time_1" type="glide_date_time"/>
+        <index name="index">
+            <element name="appointment"/>
+        </index>
+        <index name="index2">
+            <element name="ordering_doctor"/>
+        </index>
+        <index name="index3">
+            <element name="patient"/>
+        </index>
+    </element>
+</database>

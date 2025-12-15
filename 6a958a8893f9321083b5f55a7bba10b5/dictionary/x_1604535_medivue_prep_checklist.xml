@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="0509081493f9721083b5f55a7bba1056" label="Prep Checklist" max_length="40" name="x_1604535_medivue_prep_checklist" type="collection">
+        <element label="Appointment" max_length="32" name="appointment" reference="x_1604535_medivue_appointment_request" type="reference"/>
+        <element label="Required" max_length="40" name="required" type="data_structure"/>
+        <element label="Task Name" max_length="40" name="task_name" type="string"/>
+        <element label="Instructions" max_length="40" name="instructions" type="string"/>
+        <element label="Due Date" max_length="40" name="due_date" type="glide_date_time"/>
+        <element label="Completed on" max_length="40" name="completed_on" type="glide_date_time"/>
+        <element label="Completed" max_length="40" name="completed" type="data_structure"/>
+        <index name="index">
+            <element name="appointment"/>
+        </index>
+    </element>
+</database>

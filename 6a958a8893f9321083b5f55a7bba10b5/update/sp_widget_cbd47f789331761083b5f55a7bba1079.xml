@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($scope, $timeout, $interval) {
+  var c = this;
+  
+  // Data from your request
+  c.data.slides = [
+    {
+      image: 'https://images.squarespace-cdn.com/content/v1/6359467401bf03391105cc58/15897d67-6c8c-42b4-b13d-18e9588d1309/home-hero-min.jpg',
+      title: 'Smart Appointment Management',
+      desc: 'Book, reschedule, and manage appointments with ease. Get AI-powered recommendations for optimal time slots.'
+    },
+    {
+      image: 'https://www.99mgmt.com/hs-fs/hubfs/iStock-998313080.jpg?width=2121&name=iStock-998313080.jpg',
+      title: 'Expert Medical Care',
+      desc: 'Connect with top-tier specialists and doctors dedicated to providing the best healthcare experience.'
+    },
+    {
+      image: 'https://assets.contenthub.wolterskluwer.com/api/public/content/2336569-female-doctor-using-a-digital-tablet-in-a-modern-hospital-16a7c0e8ea?v=48395d07',
+      title: 'Secure Health Records',
+      desc: 'Access your complete medical history, lab results, and prescriptions safely and securely from anywhere.'
+    },
+    {
+      image: 'https://bouve.northeastern.edu/wp-content/uploads/2025/04/iStock-2151920853-1.jpg',
+      title: '24/7 Virtual Support',
+      desc: 'Our AI-driven support system ensures your questions are answered and your health is monitored around the clock.'
+    }
+  ];
+
+  c.activeSlide = 0;
+  var slideInterval;
+
+  // Next Slide
+  c.nextSlide = function() {
+    c.activeSlide = (c.activeSlide + 1) % c.data.slides.length;
+    resetTimer();
+  };
+
+  // Previous Slide
+  c.prevSlide = function() {
+    c.activeSlide = (c.activeSlide - 1 + c.data.slides.length) % c.data.slides.length;
+    resetTimer();
+  };
+
+  // Set specific slide
+  c.setSlide = function(index) {
+    c.activeSlide = index;
+    resetTimer();
+  };
+
+  // Auto-rotate logic
+  function startTimer() {
+    slideInterval = $interval(function() {
+      c.activeSlide = (c.activeSlide + 1) % c.data.slides.length;
+    }, 5000); // 5 seconds per slide
+  }
+
+  function resetTimer() {
+    if (slideInterval) {
+      $interval.cancel(slideInterval);
+    }
+    startTimer();
+  }
+
+  // Start rotation on load
+  startTimer();
+
+  // Cleanup on destroy
+  $scope.$on('$destroy', function() {
+    if (slideInterval) {
+      $interval.cancel(slideInterval);
+    }
+  });
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.medivue-slider-container {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Full viewport height */
+  overflow: hidden;
+  background-color: #5AA7A7;
+  color: white;
+  font-family: 'Source Sans Pro', sans-serif;
+}
+
+/* Background &amp; Overlay */
+.slide-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 0; /* Always at bottom */
+  transition: transform 6s ease; 
+}
+
+.slide.active .slide-bg {
+  transform: scale(1.1);
+}
+
+.slider-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gradient always on top of images */
+  background: linear-gradient(135deg, 
+    rgba(90, 167, 167, 0.9) 0%, 
+    rgba(150, 215, 198, 0.9) 33%, 
+    rgba(186, 201, 74, 0.9) 66%, 
+    rgba(226, 211, 107, 0.9) 100%);
+  z-index: 2; /* Sits above slide-bg but below text */
+  pointer-events: none; /* Allows clicks to pass through if needed */
+}
+
+/* Slides Layout */
+.slides-wrapper {
+  position: relative;
+  height: 100%;
+  z-index: 2; /* Text sits above overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5%;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px; /* Wider for bigger text */
+}
+
+/* Typography &amp; Icons */
+.icon-wrapper {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px; /* Massive icon box */
+  height: 120px;
+  border: 4px solid rgba(255,255,255,0.5);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.2);
+  font-size: 60px; /* Huge icon */
+  margin-bottom: 3rem;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.slide-title {
+  font-size: 4.5rem; /* Massive title */
+  font-weight: 800;
+  margin-bottom: 2rem;
+  line-height: 1.1;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  letter-spacing: -1px;
+}
+
+.slide-desc {
+  font-size: 1.8rem; /* Huge description */
+  line-height: 1.5;
+  opacity: 1;
+  font-weight: 500;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Controls at Bottom */
+.slider-controls {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+/* Indicators (Dots) */
+.indicators {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.dot.active {
+  width: 50px;
+  border-radius: 7px;
+  background-color: white;
+}
+
+/* Nav Arrows */
+.nav-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.arrow-btn {
+  background: rgba(255,255,255,0.25);
+  border: 3px solid rgba(255,255,255,0.5);
+  color: white;
+  width: 70px; /* Huge buttons */
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.arrow-btn:hover {
+  background: rgba(255,255,255,0.5);
+  transform: scale(1.1);
+}
+
+.page-counter {
+  font-size: 1.2rem;
+  opacity: 1;
+  letter-spacing: 4px;
+  margin-top: 25px;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>sliders</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Sliders</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {  /* populate the 'data' object */  /* e.g., data.table = $sp.getValue('table'); */})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 18:36:16</sys_created_on>
+        <sys_id>cbd47f789331761083b5f55a7bba1079</sys_id>
+        <sys_mod_count>25</sys_mod_count>
+        <sys_name>Sliders</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sp_widget_cbd47f789331761083b5f55a7bba1079</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 18:56:48</sys_updated_on>
+        <template><![CDATA[<div class="medivue-slider-container">
+  <!-- Gradient Overlay -->
+  <div class="slider-overlay"></div>
+
+  <!-- Slides -->
+  <div class="slides-wrapper">
+    <div class="slide" ng-repeat="slide in c.data.slides" ng-class="{'active': c.activeSlide === $index}">
+      <!-- Background Image -->
+      <div class="slide-bg" ng-style="{'background-image': 'url(' + slide.image + ')'}"></div>
+      
+      <!-- Content -->
+      <div class="slide-content text-center">
+        <div class="icon-wrapper mb-4">
+          <i class="fa fa-calendar-check-o" ng-if="$index === 0"></i>
+          <i class="fa fa-user-md" ng-if="$index === 1"></i>
+          <i class="fa fa-shield" ng-if="$index === 2"></i>
+          <i class="fa fa-heartbeat" ng-if="$index === 3"></i>
+        </div>
+        <h2 class="slide-title">{{slide.title}}</h2>
+        <p class="slide-desc">{{slide.desc}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="slider-controls">
+    <!-- Indicators/Dots -->
+    <div class="indicators">
+      <span class="dot" ng-repeat="slide in c.data.slides" 
+            ng-class="{'active': c.activeSlide === $index}"
+            ng-click="c.setSlide($index)"></span>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <div class="nav-arrows mt-3">
+      <button class="arrow-btn prev-btn" ng-click="c.prevSlide()">
+        <i class="fa fa-chevron-left"></i>
+      </button>
+      <button class="arrow-btn next-btn" ng-click="c.nextSlide()">
+        <i class="fa fa-chevron-right"></i>
+      </button>
+    </div>
+    
+    <!-- Page Counter -->
+    <div class="page-counter mt-2">
+      {{c.activeSlide + 1}} / {{c.data.slides.length}}
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>cbd47f789331761083b5f55a7bba1079</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 18:36:16</sys_created_on>
+        <sys_id>8fd47f789331761083b5f55a7bba107e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 18:36:16</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

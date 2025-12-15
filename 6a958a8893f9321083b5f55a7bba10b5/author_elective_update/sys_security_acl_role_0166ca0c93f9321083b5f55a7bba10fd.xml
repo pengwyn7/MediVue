@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 02:38:11</sys_created_on>
+        <sys_id>0166ca0c93f9321083b5f55a7bba10fd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1604535_medivue_patient.x_1604535_medivue.admin</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_security_acl display_value="x_1604535_medivue_patient">4966ca0c93f9321083b5f55a7bba10d2</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_0166ca0c93f9321083b5f55a7bba10fd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 02:38:11</sys_updated_on>
+        <sys_user_role display_value="x_1604535_medivue.admin" name="x_1604535_medivue.admin">ee958a8893f9321083b5f55a7bba10d2</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</application>
+        <file_path/>
+        <instance_id>6bde0ce2eb38a214cbdefceacad0cdc2</instance_id>
+        <instance_name>dev325149</instance_name>
+        <name>sys_security_acl_role_0166ca0c93f9321083b5f55a7bba10fd</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-09 02:38:11</sys_created_on><sys_id>0166ca0c93f9321083b5f55a7bba10fd</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_1604535_medivue_patient.x_1604535_medivue.admin</sys_name><sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package><sys_policy/><sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope><sys_security_acl display_value="x_1604535_medivue_patient">4966ca0c93f9321083b5f55a7bba10d2</sys_security_acl><sys_update_name>sys_security_acl_role_0166ca0c93f9321083b5f55a7bba10fd</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-09 02:38:11</sys_updated_on><sys_user_role display_value="x_1604535_medivue.admin" name="x_1604535_medivue.admin">ee958a8893f9321083b5f55a7bba10d2</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>374038949</payload_hash>
+        <record_name>x_1604535_medivue_patient.x_1604535_medivue.admin</record_name>
+        <reverted_from/>
+        <source>e6958a8893f9321083b5f55a7bba10be</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 02:38:11</sys_created_on>
+        <sys_id>81660e0c93f9321083b5f55a7bba1002</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b00f937310000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 02:38:11</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>8d660e0c05f9321047610d9c4fd13800</update_guid>
+        <update_guid_history>8d660e0c05f9321047610d9c4fd13800:374038949</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="x_1604535_medivue_patient.x_1604535_medivue.admin">442b051093f1321083b5f55a7bba10fc</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 16:57:43</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>2c31c647230e4902afa3f21468e804d9</sys_id>
+        <sys_metadata>0166ca0c93f9321083b5f55a7bba10fd</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1604535_medivue_patient.x_1604535_medivue.admin</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_scope_delete display_value="">473b5d381a0b4b70a62eeff869a89b90</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_0166ca0c93f9321083b5f55a7bba10fd</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_0166ca0c93f9321083b5f55a7bba10fd">81660e0c93f9321083b5f55a7bba1002</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 16:57:43</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

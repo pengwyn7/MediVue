@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="DELETE">
+        <action_insert>false</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>x_1604535_medivue_appointment_request</collection>
+        <condition/>
+        <content_type>text/html</content_type>
+        <default_interval/>
+        <description/>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<p>&nbsp;</p>
+<hr>
+<p>&nbsp;</p>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[\n--------------------------------------------------------------------------------\n]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>x_1604535_medivue.appointment.created</event_name>
+        <event_parm_1>true</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>event</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<p>Hello ${event.parm1_name?if_exists},</p>
+<p>Your appointment request has been received.</p>
+<p>&lt;br/&gt;&lt;br/&gt;<br>&lt;b&gt;Appointment number:&lt;/b&gt; ${number}&lt;br/&gt;<br>&lt;b&gt;Patient:&lt;/b&gt; ${patient}&lt;br/&gt;<br>&lt;b&gt;Preferred time:&lt;/b&gt; ${requested_slot}&lt;br/&gt;<br>&lt;b&gt;Department:&lt;/b&gt; ${department}&lt;br/&gt;<br>&lt;b&gt;Status:&lt;/b&gt; ${status}&lt;br/&gt;</p>
+<p>&lt;br/&gt;<br>We will notify you once your appointment is approved or rescheduled.<br>&lt;br/&gt;&lt;br/&gt;<br>&ndash; MediVue</p>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>Appointment Confirmation – Patient</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields/>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>false</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>Your MediVue appointment request was received – ${number}</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 14:23:46</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>4fd97ef49379361083b5f55a7bba1068</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Appointment Confirmation – Patient</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sysevent_email_action_4fd97ef49379361083b5f55a7bba1068</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 14:32:56</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template display_value="Unsubscribe and Preferences">7ed0481f3b0b2200c869c2c703efc487</template>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+    <sys_es_latest_script action="DELETE">
+        <id>4fd97ef49379361083b5f55a7bba1068</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 14:32:55</sys_created_on>
+        <sys_id>da2dfe389379361083b5f55a7bba1076</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 14:32:55</sys_updated_on>
+        <table>sysevent_email_action</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</application>
+        <file_path/>
+        <instance_id>6bde0ce2eb38a214cbdefceacad0cdc2</instance_id>
+        <instance_name>dev325149</instance_name>
+        <name>sysevent_email_action_4fd97ef49379361083b5f55a7bba1068</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sysevent_email_action"&gt;&lt;sysevent_email_action action="INSERT_OR_UPDATE"&gt;&lt;action_insert&gt;false&lt;/action_insert&gt;&lt;action_update&gt;false&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;advanced_condition/&gt;&lt;affected_field_on_event/&gt;&lt;category display_value="Uncategorized" name="Uncategorized"&gt;c97d83137f4432005f58108c3ffa917a&lt;/category&gt;&lt;collection&gt;x_1604535_medivue_appointment_request&lt;/collection&gt;&lt;condition/&gt;&lt;content_type&gt;text/html&lt;/content_type&gt;&lt;default_interval/&gt;&lt;description/&gt;&lt;digest_from/&gt;&lt;digest_html/&gt;&lt;digest_reply_to/&gt;&lt;digest_separator_html&gt;&lt;![CDATA[&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;]]&gt;&lt;/digest_separator_html&gt;&lt;digest_separator_text&gt;&lt;![CDATA[\n--------------------------------------------------------------------------------\n]]&gt;&lt;/digest_separator_text&gt;&lt;digest_subject/&gt;&lt;digest_template/&gt;&lt;digest_text/&gt;&lt;digestable&gt;false&lt;/digestable&gt;&lt;enable_dynamic_translation&gt;false&lt;/enable_dynamic_translation&gt;&lt;event_name&gt;x_1604535_medivue.appointment.created&lt;/event_name&gt;&lt;event_parm_1&gt;true&lt;/event_parm_1&gt;&lt;event_parm_2&gt;false&lt;/event_parm_2&gt;&lt;exclude_delegates&gt;false&lt;/exclude_delegates&gt;&lt;force_delivery&gt;false&lt;/force_delivery&gt;&lt;from/&gt;&lt;generation_type&gt;event&lt;/generation_type&gt;&lt;importance/&gt;&lt;include_attachments&gt;false&lt;/include_attachments&gt;&lt;item&gt;event.parm1&lt;/item&gt;&lt;item_table/&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;message/&gt;&lt;message_html&gt;&lt;![CDATA[&lt;p&gt;Hello ${event.parm1_name?if_exists},&lt;/p&gt;
+&lt;p&gt;Your appointment request has been received.&lt;/p&gt;
+&lt;p&gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&lt;br&gt;&amp;lt;b&amp;gt;Appointment number:&amp;lt;/b&amp;gt; ${number}&amp;lt;br/&amp;gt;&lt;br&gt;&amp;lt;b&amp;gt;Patient:&amp;lt;/b&amp;gt; ${patient}&amp;lt;br/&amp;gt;&lt;br&gt;&amp;lt;b&amp;gt;Preferred time:&amp;lt;/b&amp;gt; ${requested_slot}&amp;lt;br/&amp;gt;&lt;br&gt;&amp;lt;b&amp;gt;Department:&amp;lt;/b&amp;gt; ${department}&amp;lt;br/&amp;gt;&lt;br&gt;&amp;lt;b&amp;gt;Status:&amp;lt;/b&amp;gt; ${status}&amp;lt;br/&amp;gt;&lt;/p&gt;
+&lt;p&gt;&amp;lt;br/&amp;gt;&lt;br&gt;We will notify you once your appointment is approved or rescheduled.&lt;br&gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&lt;br&gt;&amp;ndash; MediVue&lt;/p&gt;]]&gt;&lt;/message_html&gt;&lt;message_list/&gt;&lt;message_text/&gt;&lt;name&gt;Appointment Confirmation – Patient&lt;/name&gt;&lt;omit_watermark&gt;false&lt;/omit_watermark&gt;&lt;order&gt;100&lt;/order&gt;&lt;push_message_only&gt;false&lt;/push_message_only&gt;&lt;recipient_fields/&gt;&lt;recipient_groups/&gt;&lt;recipient_users/&gt;&lt;reply_to/&gt;&lt;send_self&gt;false&lt;/send_self&gt;&lt;sms_alternate/&gt;&lt;style/&gt;&lt;subject&gt;Your MediVue appointment request was received – ${number}&lt;/subject&gt;&lt;subscribable&gt;false&lt;/subscribable&gt;&lt;sys_class_name&gt;sysevent_email_action&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-12-11 14:23:46&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;4fd97ef49379361083b5f55a7bba1068&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Appointment Confirmation – Patient&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="MediVue" source="x_1604535_medivue"&gt;6a958a8893f9321083b5f55a7bba10b5&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="MediVue"&gt;6a958a8893f9321083b5f55a7bba10b5&lt;/sys_scope&gt;&lt;sys_update_name&gt;sysevent_email_action_4fd97ef49379361083b5f55a7bba1068&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-12-11 14:32:56&lt;/sys_updated_on&gt;&lt;sys_version&gt;2&lt;/sys_version&gt;&lt;template display_value="Unsubscribe and Preferences"&gt;7ed0481f3b0b2200c869c2c703efc487&lt;/template&gt;&lt;type&gt;email&lt;/type&gt;&lt;weight&gt;0&lt;/weight&gt;&lt;/sysevent_email_action&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;4fd97ef49379361083b5f55a7bba1068&lt;/id&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-12-11 14:32:55&lt;/sys_created_on&gt;&lt;sys_id&gt;da2dfe389379361083b5f55a7bba1076&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-12-11 14:32:55&lt;/sys_updated_on&gt;&lt;table&gt;sysevent_email_action&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1936186902</payload_hash>
+        <record_name>Appointment Confirmation – Patient</record_name>
+        <reverted_from/>
+        <source>e6958a8893f9321083b5f55a7bba10be</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 14:32:56</sys_created_on>
+        <sys_id>6e2dfe389379361083b5f55a7bba10e0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b0dd450710000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 14:32:56</sys_updated_on>
+        <type>Notification</type>
+        <update_guid>6e2dfe3860793610a1d51fa15ee6d5df</update_guid>
+        <update_guid_history>6e2dfe3860793610a1d51fa15ee6d5df:-1936186902,d01bb2f84a7936103c52cea06e67c2dd:-1183271592</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 15:32:03</sys_created_on>
+        <sys_db_object display_value="" name="sysevent_email_action">sysevent_email_action</sys_db_object>
+        <sys_id>ac446fa62f5345ca8a9d8e218cc68fc1</sys_id>
+        <sys_metadata>4fd97ef49379361083b5f55a7bba1068</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Appointment Confirmation – Patient</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_parent display_value="Appointment Request">d84ef78c9379721083b5f55a7bba1037</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_scope_delete display_value="">473b5d381a0b4b70a62eeff869a89b90</sys_scope_delete>
+        <sys_update_name>sysevent_email_action_4fd97ef49379361083b5f55a7bba1068</sys_update_name>
+        <sys_update_version display_value="sysevent_email_action_4fd97ef49379361083b5f55a7bba1068">6e2dfe389379361083b5f55a7bba10e0</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 15:32:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

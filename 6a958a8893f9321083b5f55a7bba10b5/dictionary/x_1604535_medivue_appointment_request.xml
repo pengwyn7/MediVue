@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="d84ef78c9379721083b5f55a7bba1037" extends="task" label="Appointment Request" max_length="40" name="x_1604535_medivue_appointment_request" type="collection">
+        <element label="Patient" max_length="32" name="patient" reference="x_1604535_medivue_patient" type="reference"/>
+        <element label="Alternative Slots" max_length="40" name="alternative_slots" type="string"/>
+        <element choice="3" default="dentistry" label="Department" max_length="40" name="specialty" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Dentistry" sequence="0" value="dentistry"/>
+                <element inactive_on_update="false" label="Internal Medicine" sequence="3" value="internal_medicine"/>
+                <element inactive_on_update="false" label="General Surgery" sequence="2" value="general_surgery"/>
+                <element inactive_on_update="false" label="Family Medicine" sequence="1" value="family_medicine"/>
+                <element inactive_on_update="false" label="Obstetrics &amp; Gynecology" sequence="4" value="obstetrics_gynecology"/>
+            </choice>
+        </element>
+        <element label="Doctor" max_length="32" name="doctor" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element choice="3" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Booked" sequence="3" value="booked"/>
+                <element inactive_on_update="false" label="Approved" sequence="2" value="approved"/>
+                <element inactive_on_update="false" label="New" sequence="0" value="new"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="5" value="cancelled"/>
+                <element inactive_on_update="false" label="Routing" sequence="1" value="routing"/>
+                <element inactive_on_update="false" label="Completed" sequence="4" value="completed"/>
+            </choice>
+        </element>
+        <element label="Preffered Time Slot" max_length="40" name="requested_slot" type="glide_date_time"/>
+        <element label="Notes (coordinator)" max_length="40" name="notes_coordinator" type="journal"/>
+        <element label="Requested Specialty" max_length="32" name="requested_specialty" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element choice="1" label="Doctor Options" max_length="40" name="doctor_options" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Existing Doctor" sequence="1" value="existing_doctor"/>
+                <element inactive_on_update="false" label="New Doctor" sequence="0" value="new_doctor"/>
+            </choice>
+        </element>
+        <element label="Department" max_length="32" name="department" reference="x_1604535_medivue_department" type="reference"/>
+        <element label="Specific Doctor Request" max_length="32" name="specific_doctor_request" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element label="Department Approval" max_length="32" name="department_approval" reference="sys_user" type="reference"/>
+        <element label="Recommended Slot" max_length="40" name="recommended_slot" type="glide_date_time"/>
+        <element label="Symptoms Summary" max_length="40" name="symptoms_summary" type="string"/>
+        <element label="Alternative Doctor" max_length="32" name="alternative_doctor" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element choice="3" label="Urgency Level" max_length="40" name="urgency_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Emergency" sequence="2" value="emergency"/>
+                <element inactive_on_update="false" label="Urgent" sequence="1" value="urgent"/>
+                <element inactive_on_update="false" label="Routine" sequence="0" value="routine"/>
+            </choice>
+        </element>
+        <element label="Recommended Doctor" max_length="32" name="recommended_doctor" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element choice="3" label="Appointment Type" max_length="40" name="appointment_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="New" sequence="0" value="new"/>
+                <element inactive_on_update="false" label="Follow-up" sequence="1" value="follow_up"/>
+            </choice>
+        </element>
+    </element>
+</database>

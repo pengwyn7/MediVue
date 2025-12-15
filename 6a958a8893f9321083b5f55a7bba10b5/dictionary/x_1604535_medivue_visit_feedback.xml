@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="9d124c9493b9721083b5f55a7bba1070" label="Visit Feedback" max_length="40" name="x_1604535_medivue_visit_feedback" type="collection">
+        <element label="Submitted on" max_length="40" name="submitted_on" type="glide_date_time"/>
+        <element label="Appointment" max_length="32" name="appointment" reference="x_1604535_medivue_appointment_request" type="reference"/>
+        <element choice="3" default="1" label="Rating" max_length="40" name="rating" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="2" sequence="1" value="2"/>
+                <element inactive_on_update="false" label="1" sequence="0" value="1"/>
+                <element inactive_on_update="false" label="4" sequence="3" value="4"/>
+                <element inactive_on_update="false" label="5" sequence="4" value="5"/>
+                <element inactive_on_update="false" label="3" sequence="2" value="3"/>
+            </choice>
+        </element>
+        <element label="Suggestions" max_length="40" name="suggestions" type="string"/>
+        <element label="Doctor" max_length="32" name="doctor" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element label="Patient" max_length="32" name="patient" reference="x_1604535_medivue_patient" type="reference"/>
+        <element label="Visit Date" max_length="40" name="visit_date" type="glide_date_time"/>
+        <element label="Comments" max_length="40" name="comments" type="data_structure"/>
+        <index name="index">
+            <element name="appointment"/>
+        </index>
+        <index name="index2">
+            <element name="doctor"/>
+        </index>
+        <index name="index3">
+            <element name="patient"/>
+        </index>
+    </element>
+</database>

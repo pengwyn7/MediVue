@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_script">
+    <sys_ui_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description/>
+        <global>false</global>
+        <ignore_in_now_experience>false</ignore_in_now_experience>
+        <name>x_1604535_medivue.Phone Number Format Po</name>
+        <script><![CDATA[function onCondition() {
+    // List all phone number fields across tables
+    var phoneFields = [
+        // Patient table
+        'primary_phone',
+        'secondary_phone',
+        'guardian_phone',
+        'emergency_contact_phone',
+        // Integer fields
+        'u_integer_2',
+        'u_integer_3',
+        'u_integer_4',
+        'u_integer_5',
+        // Department table
+        'contact_number',
+        // Doctor table
+        'phone',
+        // Guardian contacts
+        'guardian_primary_contact',
+        'guardian_secondary_contact',
+        // Emergency contacts
+        'emergency_contact_phone',
+        'emergency_secondary_phone'
+    ];
+    
+    if (phoneFields.includes(g_form.getControl().getName())) {
+        var newValue = g_form.getValue(g_form.getControl().getName());
+        
+        if (!newValue || newValue === '+63') {
+            g_form.setValue(g_form.getControl().getName(), '+63');
+            return;
+        }
+
+        // Remove non-digits except +
+        var cleaned = newValue.replace(/[^\d+]/g, '');
+        
+        // Ensure starts with +63
+        if (!cleaned.startsWith('+63')) {
+            cleaned = '+63' + cleaned;
+        }
+        
+        // Get digits after +63
+        var digits = cleaned.replace('+63', '');
+        
+        if (digits.length <= 10) {
+            var formatted = '+63';
+            if (digits.length > 0) formatted += ' ' + digits.substring(0,3);
+            if (digits.length > 3) formatted += ' ' + digits.substring(3,6);
+            if (digits.length > 6) formatted += ' ' + digits.substring(6);
+            g_form.setValue(g_form.getControl().getName(), formatted);
+        }
+        
+        if (digits.length !== 10) {
+            g_form.showErrorBox(g_form.getControl().getName(), 'Please enter 10 digits after +63');
+        } else {
+            g_form.hideErrorBox(g_form.getControl().getName());
+        }
+    }
+}]]></script>
+        <script_name>Phone Number Format Policy</script_name>
+        <sys_class_name>sys_ui_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-10 21:09:43</sys_created_on>
+        <sys_id>b64e83e8933db21083b5f55a7bba101f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1604535_medivue.Phone Number Format Po</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_ui_script_b64e83e8933db21083b5f55a7bba101f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-10 21:09:43</sys_updated_on>
+        <ui_type>0</ui_type>
+        <use_scoped_format>false</use_scoped_format>
+    </sys_ui_script>
+</record_update>

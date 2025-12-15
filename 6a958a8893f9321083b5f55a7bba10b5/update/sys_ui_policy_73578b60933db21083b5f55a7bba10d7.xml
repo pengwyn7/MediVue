@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_policy">
+    <sys_ui_policy action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <conditions/>
+        <description/>
+        <global>true</global>
+        <inherit>false</inherit>
+        <isolate_script>true</isolate_script>
+        <model_id/>
+        <model_table/>
+        <on_load>true</on_load>
+        <order>100</order>
+        <reverse_if_false>true</reverse_if_false>
+        <run_scripts>true</run_scripts>
+        <script_false><![CDATA[function onCondition() {
+
+}]]></script_false>
+        <script_true><![CDATA[function onCondition() {
+    if (g_form.getValue('primary_symptom') && g_form.getValue('severity')) {
+        var symptomData = {
+            symptom: g_form.getValue('primary_symptom'),
+            severity: g_form.getValue('severity'),
+            description: g_form.getValue('notes'),
+            trigger_factors: g_form.getValue('trigger_factors')
+        };
+        
+        var ga = new GlideAjax('SymptomAIUtils');
+        ga.addParam('sysparm_name', 'analyzeSymptom');
+        ga.addParam('sysparm_data', JSON.stringify(symptomData));
+        ga.getXML(function(response) {
+            var analysis = JSON.parse(response.responseXML.documentElement.getAttribute('answer'));
+            g_form.setValue('ai_analysis', analysis.analysis);
+            g_form.setValue('ai_severity_level', analysis.severity);
+            g_form.setValue('ai_suggestions', analysis.suggestions);
+            g_form.setValue('self_care_tips', analysis.selfCare);
+        });
+    }
+}]]></script_true>
+        <set_values/>
+        <short_description>AI Analysis Trigger</short_description>
+        <sys_class_name>sys_ui_policy</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-10 20:40:11</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>73578b60933db21083b5f55a7bba10d7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AI Analysis Trigger</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_ui_policy_73578b60933db21083b5f55a7bba10d7</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-10 20:40:11</sys_updated_on>
+        <table>x_1604535_medivue_symptom_journal</table>
+        <ui_type>0</ui_type>
+        <view/>
+    </sys_ui_policy>
+</record_update>

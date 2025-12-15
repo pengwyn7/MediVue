@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column">
+    <sp_column action="DELETE">
+        <class_name/>
+        <order>2</order>
+        <semantic_tag/>
+        <size>6</size>
+        <size_lg/>
+        <size_sm/>
+        <size_xs/>
+        <sp_row display_value="1">661cfbf49371761083b5f55a7bba10f7</sp_row>
+        <sys_class_name>sp_column</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 19:07:55</sys_created_on>
+        <sys_id>e61cf3389371761083b5f55a7bba1030</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>2</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sp_column_e61cf3389371761083b5f55a7bba1030</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 19:07:55</sys_updated_on>
+    </sp_column>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</application>
+        <file_path/>
+        <instance_id>6bde0ce2eb38a214cbdefceacad0cdc2</instance_id>
+        <instance_name>dev325149</instance_name>
+        <name>sp_column_e61cf3389371761083b5f55a7bba1030</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column"><sp_column action="INSERT_OR_UPDATE"><class_name/><order>2</order><semantic_tag/><size>6</size><size_lg/><size_sm/><size_xs/><sp_row display_value="1">661cfbf49371761083b5f55a7bba10f7</sp_row><sys_class_name>sp_column</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-11 19:07:55</sys_created_on><sys_id>e61cf3389371761083b5f55a7bba1030</sys_id><sys_mod_count>0</sys_mod_count><sys_name>2</sys_name><sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package><sys_policy/><sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope><sys_update_name>sp_column_e61cf3389371761083b5f55a7bba1030</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-11 19:07:55</sys_updated_on></sp_column></record_update>]]></payload>
+        <payload_hash>938788848</payload_hash>
+        <record_name>2</record_name>
+        <reverted_from/>
+        <source>e6958a8893f9321083b5f55a7bba10be</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 19:07:55</sys_created_on>
+        <sys_id>2e1cf3389371761083b5f55a7bba1033</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b0ed00fe40000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 19:07:55</sys_updated_on>
+        <type>Column</type>
+        <update_guid>2a1cf33847717610cd0a905a3df3d232</update_guid>
+        <update_guid_history>2a1cf33847717610cd0a905a3df3d232:938788848</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="2">ef1cf3389371761083b5f55a7bba10af</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 19:08:00</sys_created_on>
+        <sys_db_object display_value="" name="sp_column">sp_column</sys_db_object>
+        <sys_id>4e0a830236d04f50b992218cbe912344</sys_id>
+        <sys_metadata>e61cf3389371761083b5f55a7bba1030</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>2</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_scope_delete display_value="">473b5d381a0b4b70a62eeff869a89b90</sys_scope_delete>
+        <sys_update_name>sp_column_e61cf3389371761083b5f55a7bba1030</sys_update_name>
+        <sys_update_version display_value="sp_column_e61cf3389371761083b5f55a7bba1030">2e1cf3389371761083b5f55a7bba1033</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 19:08:00</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

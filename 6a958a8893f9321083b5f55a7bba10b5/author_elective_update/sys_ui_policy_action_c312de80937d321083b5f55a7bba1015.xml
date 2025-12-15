@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action">
+    <sys_ui_policy_action action="DELETE">
+        <cleared>false</cleared>
+        <disabled>ignore</disabled>
+        <field>policy_number</field>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>true</mandatory>
+        <sys_class_name>sys_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 03:29:23</sys_created_on>
+        <sys_id>c312de80937d321083b5f55a7bba1015</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>policy_number</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_ui_policy_action_c312de80937d321083b5f55a7bba1015</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 03:29:23</sys_updated_on>
+        <table>x_1604535_medivue_patient</table>
+        <ui_policy display_value="if insurance provider is populated">3a12de80937d321083b5f55a7bba1011</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <visible>true</visible>
+    </sys_ui_policy_action>
+    <sys_translated_text action="DELETE" query="documentkey=c312de80937d321083b5f55a7bba1015"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</application>
+        <file_path/>
+        <instance_id>6bde0ce2eb38a214cbdefceacad0cdc2</instance_id>
+        <instance_name>dev325149</instance_name>
+        <name>sys_ui_policy_action_c312de80937d321083b5f55a7bba1015</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action"><sys_ui_policy_action action="INSERT_OR_UPDATE"><cleared>false</cleared><disabled>ignore</disabled><field>policy_number</field><field_message/><field_message_type>none</field_message_type><mandatory>true</mandatory><sys_class_name>sys_ui_policy_action</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-09 03:29:23</sys_created_on><sys_id>c312de80937d321083b5f55a7bba1015</sys_id><sys_mod_count>0</sys_mod_count><sys_name>policy_number</sys_name><sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package><sys_policy/><sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope><sys_update_name>sys_ui_policy_action_c312de80937d321083b5f55a7bba1015</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-09 03:29:23</sys_updated_on><table>x_1604535_medivue_patient</table><ui_policy display_value="if insurance provider is populated">3a12de80937d321083b5f55a7bba1011</ui_policy><value/><value_action>ignore</value_action><visible>true</visible></sys_ui_policy_action><sys_translated_text action="delete_multiple" query="documentkey=c312de80937d321083b5f55a7bba1015"/></record_update>]]></payload>
+        <payload_hash>-1943060384</payload_hash>
+        <record_name>policy_number</record_name>
+        <reverted_from/>
+        <source>e6958a8893f9321083b5f55a7bba10be</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 03:29:23</sys_created_on>
+        <sys_id>c712de80937d321083b5f55a7bba1018</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b012816e10000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 03:29:23</sys_updated_on>
+        <type>UI Policy Action</type>
+        <update_guid>c312de80757d3210d0f6399430c9e517</update_guid>
+        <update_guid_history>c312de80757d3210d0f6399430c9e517:-1943060384</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 13:03:39</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_policy_action">sys_ui_policy_action</sys_db_object>
+        <sys_id>49476ea5f1cf45acaf8a76aa4507bab1</sys_id>
+        <sys_metadata>c312de80937d321083b5f55a7bba1015</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>policy_number</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_scope_delete display_value="">473b5d381a0b4b70a62eeff869a89b90</sys_scope_delete>
+        <sys_update_name>sys_ui_policy_action_c312de80937d321083b5f55a7bba1015</sys_update_name>
+        <sys_update_version display_value="sys_ui_policy_action_c312de80937d321083b5f55a7bba1015">c712de80937d321083b5f55a7bba1018</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 13:03:39</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

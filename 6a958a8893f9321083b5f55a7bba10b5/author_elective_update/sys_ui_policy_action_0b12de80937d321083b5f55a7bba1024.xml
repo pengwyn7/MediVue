@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action">
+    <sys_ui_policy_action action="DELETE">
+        <cleared>false</cleared>
+        <disabled>ignore</disabled>
+        <field>guardian_primary_contact</field>
+        <field_message/>
+        <field_message_type>none</field_message_type>
+        <mandatory>true</mandatory>
+        <sys_class_name>sys_ui_policy_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 03:29:23</sys_created_on>
+        <sys_id>0b12de80937d321083b5f55a7bba1024</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>guardian_primary_contact</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_ui_policy_action_0b12de80937d321083b5f55a7bba1024</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 03:29:23</sys_updated_on>
+        <table>x_1604535_medivue_patient</table>
+        <ui_policy display_value="minor patient requires a guardian">4f12de80937d321083b5f55a7bba1020</ui_policy>
+        <value/>
+        <value_action>ignore</value_action>
+        <visible>true</visible>
+    </sys_ui_policy_action>
+    <sys_translated_text action="DELETE" query="documentkey=0b12de80937d321083b5f55a7bba1024"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</application>
+        <file_path/>
+        <instance_id>6bde0ce2eb38a214cbdefceacad0cdc2</instance_id>
+        <instance_name>dev325149</instance_name>
+        <name>sys_ui_policy_action_0b12de80937d321083b5f55a7bba1024</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_policy_action"><sys_ui_policy_action action="INSERT_OR_UPDATE"><cleared>false</cleared><disabled>ignore</disabled><field>guardian_primary_contact</field><field_message/><field_message_type>none</field_message_type><mandatory>true</mandatory><sys_class_name>sys_ui_policy_action</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-12-09 03:29:23</sys_created_on><sys_id>0b12de80937d321083b5f55a7bba1024</sys_id><sys_mod_count>0</sys_mod_count><sys_name>guardian_primary_contact</sys_name><sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package><sys_policy/><sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope><sys_update_name>sys_ui_policy_action_0b12de80937d321083b5f55a7bba1024</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-12-09 03:29:23</sys_updated_on><table>x_1604535_medivue_patient</table><ui_policy display_value="minor patient requires a guardian">4f12de80937d321083b5f55a7bba1020</ui_policy><value/><value_action>ignore</value_action><visible>true</visible></sys_ui_policy_action><sys_translated_text action="delete_multiple" query="documentkey=0b12de80937d321083b5f55a7bba1024"/></record_update>]]></payload>
+        <payload_hash>1411745684</payload_hash>
+        <record_name>guardian_primary_contact</record_name>
+        <reverted_from/>
+        <source>e6958a8893f9321083b5f55a7bba10be</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 03:29:23</sys_created_on>
+        <sys_id>0f12de80937d321083b5f55a7bba1027</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b0128173a0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 03:29:23</sys_updated_on>
+        <type>UI Policy Action</type>
+        <update_guid>0b12de805d7d32104b02634d3b7f3226</update_guid>
+        <update_guid_history>0b12de805d7d32104b02634d3b7f3226:1411745684</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 13:04:23</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_policy_action">sys_ui_policy_action</sys_db_object>
+        <sys_id>0d357f94f4fd4e10890d197faeb2b409</sys_id>
+        <sys_metadata>0b12de80937d321083b5f55a7bba1024</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>guardian_primary_contact</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_scope_delete display_value="">473b5d381a0b4b70a62eeff869a89b90</sys_scope_delete>
+        <sys_update_name>sys_ui_policy_action_0b12de80937d321083b5f55a7bba1024</sys_update_name>
+        <sys_update_version display_value="sys_ui_policy_action_0b12de80937d321083b5f55a7bba1024">0f12de80937d321083b5f55a7bba1027</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 13:04:23</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

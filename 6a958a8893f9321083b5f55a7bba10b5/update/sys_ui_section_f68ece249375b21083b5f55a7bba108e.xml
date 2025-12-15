@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Doctor Details (Follow-up)" section_id="f68ece249375b21083b5f55a7bba108e" sys_domain="global" table="x_1604535_medivue_appointment_request" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>doctor</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:30:47</sys_created_on>
+            <sys_id>8b8ece249375b21083b5f55a7bba10ff</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Doctor Details (Follow-up)" display_value="Doctor Details (Follow-up)" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">f68ece249375b21083b5f55a7bba108e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:47</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:30:47</sys_created_on>
+            <sys_id>0f8e02649375b21083b5f55a7bba100c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Doctor Details (Follow-up)" display_value="Doctor Details (Follow-up)" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">f68ece249375b21083b5f55a7bba108e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:47</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>department</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:30:47</sys_created_on>
+            <sys_id>c78e02649375b21083b5f55a7bba100d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Doctor Details (Follow-up)" display_value="Doctor Details (Follow-up)" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">f68ece249375b21083b5f55a7bba108e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:47</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Doctor Details (Follow-up)</caption>
+            <header>false</header>
+            <name>x_1604535_medivue_appointment_request</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:30:46</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f68ece249375b21083b5f55a7bba108e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1604535_medivue_appointment_request</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+            <sys_update_name>sys_ui_section_f68ece249375b21083b5f55a7bba108e</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:46</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

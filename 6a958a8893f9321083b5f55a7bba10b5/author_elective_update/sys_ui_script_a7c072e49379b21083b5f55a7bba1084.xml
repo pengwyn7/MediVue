@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_script">
+    <sys_ui_script action="DELETE">
+        <active>true</active>
+        <description/>
+        <global>false</global>
+        <ignore_in_now_experience>false</ignore_in_now_experience>
+        <name>x_1604535_medivue.Phone Number Format</name>
+        <script><![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading) return;
+    
+    var phoneFields = ['primary_contact', 'u_integer_2', 'u_integer_4', 'emergency_contact_phone', 
+                      'guardian_primary_contact', 'guardian_secondary_contact', 'emergency_secondary_phone'];
+    
+    if (!phoneFields.includes(control.getName())) return;
+    
+    // Remove everything except numbers
+    var numbers = newValue.replace(/\D/g, '');
+    
+    // Format with +63 prefix
+    if (numbers.length <= 10) {
+        var formatted = '+63';
+        if (numbers.length > 0) {
+            formatted += ' ' + numbers.slice(0, 3);
+            if (numbers.length > 3) {
+                formatted += ' ' + numbers.slice(3, 6);
+                if (numbers.length > 6) {
+                    formatted += ' ' + numbers.slice(6);
+                }
+            }
+        }
+        g_form.setValue(control.getName(), formatted);
+    }
+}]]></script>
+        <script_name>Phone Number Format</script_name>
+        <sys_class_name>sys_ui_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-10 19:04:48</sys_created_on>
+        <sys_id>a7c072e49379b21083b5f55a7bba1084</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1604535_medivue.Phone Number Format</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_ui_script_a7c072e49379b21083b5f55a7bba1084</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-10 19:04:48</sys_updated_on>
+        <ui_type>0</ui_type>
+        <use_scoped_format>false</use_scoped_format>
+    </sys_ui_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</application>
+        <file_path/>
+        <instance_id>6bde0ce2eb38a214cbdefceacad0cdc2</instance_id>
+        <instance_name>dev325149</instance_name>
+        <name>sys_ui_script_a7c072e49379b21083b5f55a7bba1084</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ui_script"&gt;&lt;sys_ui_script action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;description/&gt;&lt;global&gt;false&lt;/global&gt;&lt;ignore_in_now_experience&gt;false&lt;/ignore_in_now_experience&gt;&lt;name&gt;x_1604535_medivue.Phone Number Format&lt;/name&gt;&lt;script&gt;&lt;![CDATA[function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading) return;
+    
+    var phoneFields = ['primary_contact', 'u_integer_2', 'u_integer_4', 'emergency_contact_phone', 
+                      'guardian_primary_contact', 'guardian_secondary_contact', 'emergency_secondary_phone'];
+    
+    if (!phoneFields.includes(control.getName())) return;
+    
+    // Remove everything except numbers
+    var numbers = newValue.replace(/\D/g, '');
+    
+    // Format with +63 prefix
+    if (numbers.length &lt;= 10) {
+        var formatted = '+63';
+        if (numbers.length &gt; 0) {
+            formatted += ' ' + numbers.slice(0, 3);
+            if (numbers.length &gt; 3) {
+                formatted += ' ' + numbers.slice(3, 6);
+                if (numbers.length &gt; 6) {
+                    formatted += ' ' + numbers.slice(6);
+                }
+            }
+        }
+        g_form.setValue(control.getName(), formatted);
+    }
+}]]&gt;&lt;/script&gt;&lt;script_name&gt;Phone Number Format&lt;/script_name&gt;&lt;sys_class_name&gt;sys_ui_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-12-10 19:04:48&lt;/sys_created_on&gt;&lt;sys_id&gt;a7c072e49379b21083b5f55a7bba1084&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;x_1604535_medivue.Phone Number Format&lt;/sys_name&gt;&lt;sys_package display_value="MediVue" source="x_1604535_medivue"&gt;6a958a8893f9321083b5f55a7bba10b5&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="MediVue"&gt;6a958a8893f9321083b5f55a7bba10b5&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ui_script_a7c072e49379b21083b5f55a7bba1084&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-12-10 19:04:48&lt;/sys_updated_on&gt;&lt;ui_type&gt;0&lt;/ui_type&gt;&lt;use_scoped_format&gt;false&lt;/use_scoped_format&gt;&lt;/sys_ui_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1537602048</payload_hash>
+        <record_name>x_1604535_medivue.Phone Number Format</record_name>
+        <reverted_from/>
+        <source>e6958a8893f9321083b5f55a7bba10be</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-10 19:04:48</sys_created_on>
+        <sys_id>c3c1fea49379b21083b5f55a7bba10ae</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b09a6dae90000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-10 19:04:48</sys_updated_on>
+        <type>UI Script</type>
+        <update_guid>cfc1fea41679b21034571aa124241bac</update_guid>
+        <update_guid_history>cfc1fea41679b21034571aa124241bac:-1537602048</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-10 19:43:28</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_script">sys_ui_script</sys_db_object>
+        <sys_id>07ea2011da8f44668058a7a4d85b4d11</sys_id>
+        <sys_metadata>a7c072e49379b21083b5f55a7bba1084</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1604535_medivue.Phone Number Format</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_scope_delete display_value="">473b5d381a0b4b70a62eeff869a89b90</sys_scope_delete>
+        <sys_update_name>sys_ui_script_a7c072e49379b21083b5f55a7bba1084</sys_update_name>
+        <sys_update_version display_value="sys_ui_script_a7c072e49379b21083b5f55a7bba1084">c3c1fea49379b21083b5f55a7bba10ae</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-10 19:43:28</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

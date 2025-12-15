@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>standard</category>
+        <client_script><![CDATA[function($scope, $window, $document) {
+  var c = this;
+  c.showPassword = false;
+
+  c.togglePassword = function() {
+    c.showPassword = !c.showPassword;
+  };
+
+  c.login = function(username, password) {
+    if (!username || !password) {
+      c.data.error = "Please enter both username and password.";
+      return;
+    }
+    
+    // Create a hidden form to submit to standard ServiceNow login handler
+    var form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/login.do";
+    
+    // Username
+    var userField = document.createElement("input");
+    userField.type = "hidden";
+    userField.name = "user_name";
+    userField.value = username;
+    form.appendChild(userField);
+    
+    // Password
+    var passField = document.createElement("input");
+    passField.type = "hidden";
+    passField.name = "user_password";
+    passField.value = password;
+    form.appendChild(passField);
+    
+    // Redirect after login
+    var redirectField = document.createElement("input");
+    redirectField.type = "hidden";
+    redirectField.name = "sysparm_url";
+    redirectField.value = "/medivue"; // Redirect to your portal
+    form.appendChild(redirectField);
+    
+    // Remember me
+    if(c.rememberMe) {
+       var rememberField = document.createElement("input");
+       rememberField.type = "hidden";
+       rememberField.name = "remember_me";
+       rememberField.value = "true";
+       form.appendChild(rememberField); 
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+  };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Container */
+.medivue-login-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Source Sans Pro', sans-serif;
+  color: #333;
+}
+
+/* Logo */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #5AA7A7, #96D7C6);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 4px 6px rgba(90, 167, 167, 0.2);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #5AA7A7;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+}
+
+/* Headings */
+.welcome-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.welcome-sub {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 35px;
+}
+
+/* Form Styling */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: #5AA7A7;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.custom-input {
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  padding-left: 45px; /* Space for icon */
+  padding-right: 45px; /* Space for eye */
+  font-size: 15px;
+  background-color: #fff;
+  transition: all 0.2s;
+  box-shadow: none;
+}
+
+.custom-input:focus {
+  border-color: #5AA7A7;
+  box-shadow: 0 0 0 3px rgba(90, 167, 167, 0.1);
+}
+
+.custom-input::placeholder {
+  color: #aaa;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 16px;
+}
+
+.input-eye {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  cursor: pointer;
+}
+
+/* Checkbox */
+.checkbox-group {
+  margin-top: -5px;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  color: #555;
+  user-select: none;
+}
+
+.custom-checkbox input {
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  height: 18px;
+  width: 18px;
+  background-color: #fff;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  margin-right: 10px;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+  background-color: #333; /* Dark grey from design */
+  border-color: #333;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.custom-checkbox .checkmark:after {
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Sign In Button */
+.login-btn {
+  background-color: #5AA7A7;
+  border: none;
+  height: 48px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.login-btn:hover {
+  background-color: #498d8d;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  margin: 30px 0;
+  position: relative;
+}
+
+.divider:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #eee;
+}
+
+.divider span {
+  background-color: #fff;
+  padding: 0 15px;
+  position: relative;
+  color: #888;
+  font-size: 13px;
+}
+
+/* Social Buttons */
+.social-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.social-btn {
+  flex: 1;
+  height: 44px;
+  border: 1px solid #e0e0e0;
+  background-color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 500;
+  color: #555;
+  transition: background-color 0.2s;
+}
+
+.social-btn:hover {
+  background-color: #f9f9f9;
+}
+
+/* Register Footer */
+.register-footer {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 40px;
+}
+
+.register-footer a {
+  color: #5AA7A7;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Legal Footer */
+.legal-footer {
+  text-align: center;
+  font-size: 11px;
+  color: #999;
+  line-height: 1.5;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>medivue_login</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>MediVue Login</name>
+        <option_schema>[{"name":"show_panel","section":"Presentation","default_value":"true","label":"Show Panel","type":"boolean"},{"name":"use_advanced","section":"Presentation","default_value":"false","label":"Use Advanced View","type":"boolean"}]</option_schema>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  if (input && input.action === 'login') {
+    var session = gs.getSession();
+    var success = session.login(input.username, input.password); // Simple server-side login check if available in scope
+    
+    // Note: session.login() might not be available in scoped apps directly. 
+    // Usually for portals, we post to /login.do. 
+    // If you are in a scoped app, the most reliable way is often client-side POST to login.do
+    // BUT for the sake of this widget, let's assume standard auth.
+    
+    // Alternative: Just return success true if we can validate, but real login happens via platform.
+    // For a real implementation, client-side Form Post to /login.do is best.
+    
+    // Let's modify the response to simulate handling for now or use the client-side redirect method.
+    data.success = false;
+    data.message = "Please use the standard login or ensure GlideSystem login is enabled.";
+    
+    // In a real environment, you often simply POST to /login.do from the client.
+    // So the client script below is the 'fake' wrapper. 
+    // Let's actually update the Client Script to do a real Form Post which works 100%.
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 17:22:45</sys_created_on>
+        <sys_id>b104e37893bd361083b5f55a7bba10dd</sys_id>
+        <sys_mod_count>26</sys_mod_count>
+        <sys_name>MediVue Login</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sp_widget_b104e37893bd361083b5f55a7bba10dd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 20:20:28</sys_updated_on>
+        <template><![CDATA[<div class="medivue-login-container">
+  
+  <!-- Header / Logo -->
+  <div class="login-header">
+    <div class="logo-area">
+      <!-- You can replace the src with your actual uploaded logo sys_attachment url or name -->
+      <div class="logo-icon">
+        <i class="fa fa-plus"></i>
+      </div>
+      <div class="logo-text">
+        <span class="brand-name">MediVue</span>
+        <span class="brand-sub">Hospital Management</span>
+      </div>
+    </div>
+    
+    <h1 class="welcome-title">Welcome!</h1>
+    <p class="welcome-sub">Sign in to access your MediVue account</p>
+  </div>
+
+  <!-- Login Form -->
+  <form class="login-form" ng-submit="c.login(c.username, c.password)">
+    
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <div class="input-wrapper">
+        <i class="fa fa-envelope-o input-icon"></i>
+        <input type="text" id="email" 
+               class="form-control custom-input" 
+               placeholder="john.smith@email.com"
+               ng-model="c.username" 
+               autocomplete="username" required>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <div class="label-row">
+        <label for="password">Password</label>
+        <a href="?id=password_reset" class="forgot-link">Forgot password?</a>
+      </div>
+      <div class="input-wrapper">
+        <i class="fa fa-lock input-icon"></i>
+        <input type="{{c.showPassword ? 'text' : 'password'}}" id="password" 
+               class="form-control custom-input" 
+               placeholder="Enter your password"
+               ng-model="c.password" 
+               autocomplete="current-password" required>
+        <i class="fa input-eye" 
+           ng-class="c.showPassword ? 'fa-eye-slash' : 'fa-eye'"
+           ng-click="c.togglePassword()"></i>
+      </div>
+    </div>
+
+    <!-- Remember Me -->
+    <div class="form-group checkbox-group">
+      <label class="custom-checkbox">
+        <input type="checkbox" ng-model="c.rememberMe">
+        <span class="checkmark"></span>
+        <span class="chk-text">Remember me for 30 days</span>
+      </label>
+    </div>
+
+    <!-- Error Message -->
+    <div ng-if="c.data.error" class="alert alert-danger">
+      {{c.data.error}}
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary btn-block login-btn">
+      Sign In <i class="fa fa-arrow-right ml-2"></i>
+    </button>
+  </form>
+
+  <!-- Divider -->
+  <div class="divider">
+    <span>Or continue with</span>
+  </div>
+
+  <!-- Social Buttons -->
+  <div class="social-buttons">
+    <button class="btn social-btn google-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="20"> Google
+    </button>
+    <button class="btn social-btn microsoft-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" width="20"> Microsoft
+    </button>
+  </div>
+
+  <!-- Register Footer -->
+  <div class="register-footer">
+    <p>Don't have an account? <a href="?id=medivue_patient_register">Create an account</a></p>
+  </div>
+
+  <!-- Legal Footer -->
+  <div class="legal-footer">
+    <p>Protected by industry-standard encryption</p>
+    <p>&copy; 2025 MediVue. All rights reserved.</p>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="f4d0401493b9721083b5f55a7bba101c" label="Medical Record" max_length="40" name="x_1604535_medivue_medical_record" type="collection">
+        <element label="BMI" max_length="40" name="bmi" type="data_structure"/>
+        <element label="Follow-up Required" max_length="800" name="follow_up_required" type="data_structure"/>
+        <element label="Family History" max_length="40" name="family_history" type="journal"/>
+        <element label="Past Medical History" max_length="40" name="past_medical_history" type="journal"/>
+        <element label="Doctor" max_length="32" name="doctor" reference="x_1604535_medivue_doctor" type="reference"/>
+        <element label="Blood Pressure" max_length="40" name="blood_pressure" type="data_structure"/>
+        <element label="Temperature" max_length="40" name="temperature" type="data_structure"/>
+        <element label="Diagnosis Codes" max_length="40" name="diagnosis_codes" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Visit Date" max_length="40" name="u_glide_date_time_1" type="glide_date_time"/>
+        <element label="Physical Exam Notes" max_length="40" name="physical_examination" type="journal"/>
+        <element label="Height" max_length="40" name="height" type="data_structure"/>
+        <element label="Present Illness" max_length="40" name="present_illness" type="journal"/>
+        <element label="Encounter Summary" max_length="40" name="encounter_summary" type="journal"/>
+        <element label="Attachments" max_length="40" name="attachments" type="file_attachment"/>
+        <element label="Pulse Rate" max_length="40" name="pulse_rate" type="data_structure"/>
+        <element label="Weight" max_length="40" name="weight" type="data_structure"/>
+        <element label="Appoinment" mandatory="true" max_length="32" name="appoinment" reference="x_1604535_medivue_appointment_request" type="reference"/>
+        <element label="Patient" mandatory="true" max_length="32" name="patient" reference="x_1604535_medivue_patient" type="reference"/>
+        <index name="index">
+            <element name="appoinment"/>
+        </index>
+        <index name="index2">
+            <element name="patient"/>
+        </index>
+    </element>
+</database>

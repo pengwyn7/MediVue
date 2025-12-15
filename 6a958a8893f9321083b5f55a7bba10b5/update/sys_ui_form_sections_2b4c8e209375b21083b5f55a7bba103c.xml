@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="2b4c8e209375b21083b5f55a7bba103c" sys_domain="global" table="x_1604535_medivue_appointment_request" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:20:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e34c8e209375b21083b5f55a7bba1041</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_appointment_request" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">2b4c8e209375b21083b5f55a7bba103c</sys_ui_form>
+            <sys_ui_section caption="Appointment Request" display_value="Appointment Request" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">744eff4c9379721083b5f55a7bba102d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:20:59</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:30:46</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>7a8ece249375b21083b5f55a7bba109b</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_appointment_request" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">2b4c8e209375b21083b5f55a7bba103c</sys_ui_form>
+            <sys_ui_section caption="Scheduling Preferences" display_value="Scheduling Preferences" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">728ece249375b21083b5f55a7bba1087</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:46</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:20:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>ef4c8e209375b21083b5f55a7bba1068</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_appointment_request" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">2b4c8e209375b21083b5f55a7bba103c</sys_ui_form>
+            <sys_ui_section caption="Doctor Selection" display_value="Doctor Selection" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">274c8e209375b21083b5f55a7bba103a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:46</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:30:46</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>3e8ece249375b21083b5f55a7bba10a3</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_appointment_request" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">2b4c8e209375b21083b5f55a7bba103c</sys_ui_form>
+            <sys_ui_section caption="Doctor Details (Follow-up)" display_value="Doctor Details (Follow-up)" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">f68ece249375b21083b5f55a7bba108e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:46</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:30:46</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>768ece249375b21083b5f55a7bba10ac</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_appointment_request" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">2b4c8e209375b21083b5f55a7bba103c</sys_ui_form>
+            <sys_ui_section caption="Doctor Details (New)" display_value="Doctor Details (New)" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">f28ece249375b21083b5f55a7bba1090</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:46</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:20:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2b4c8e209375b21083b5f55a7bba1042</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_appointment_request" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">2b4c8e209375b21083b5f55a7bba103c</sys_ui_form>
+            <sys_ui_section caption="Visit Details" display_value="Visit Details" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">af4c8e209375b21083b5f55a7bba101d</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:46</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:20:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>234c8e209375b21083b5f55a7bba1062</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_appointment_request" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">2b4c8e209375b21083b5f55a7bba103c</sys_ui_form>
+            <sys_ui_section caption="AI Recommendations" display_value="AI Recommendations" name="x_1604535_medivue_appointment_request" sys_domain="global" view="Default view">2b4c8e209375b21083b5f55a7bba1038</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:30:46</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_1604535_medivue_appointment_request</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 16:20:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2b4c8e209375b21083b5f55a7bba103c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1604535_medivue_appointment_request</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+            <sys_update_name>sys_ui_form_sections_2b4c8e209375b21083b5f55a7bba103c</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 16:20:59</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

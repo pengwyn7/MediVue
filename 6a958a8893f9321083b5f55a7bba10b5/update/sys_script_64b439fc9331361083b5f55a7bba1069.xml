@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1604535_medivue_appointment_request</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Waitlist Management</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+    // Check waitlist for this department/doctor
+    var waitlist = new GlideRecord('x_1604535_medivue_appointment_request');
+    waitlist.addQuery('status', 'waitlisted');
+    waitlist.addQuery('department', current.department);
+    waitlist.addQuery('requested_slot', '>=', gs.beginningOfToday());
+    waitlist.orderBy('sys_created_on');
+    waitlist.query();
+    
+    if (waitlist.next()) {
+        // Notify first person in waitlist
+        var notification = {
+            to: waitlist.patient.email,
+            subject: 'Appointment Slot Available',
+            message: 'A slot has become available for your waitlisted appointment.\n' +
+                    'Date: ' + current.requested_slot
+        };
+        gs.eventQueue('appointment.waitlist_available', waitlist, notification.to, notification);
+        
+        // Update waitlist status
+        waitlist.status = 'pending_confirmation';
+        waitlist.available_slot = current.requested_slot;
+        waitlist.update();
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 09:16:19</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>64b439fc9331361083b5f55a7bba1069</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Waitlist Management</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_script_64b439fc9331361083b5f55a7bba1069</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 09:16:19</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=64b439fc9331361083b5f55a7bba1069"/>
+</record_update>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="dcb8566893b5b21083b5f55a7bba10a6" sys_domain="global" table="x_1604535_medivue_department" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 17:15:07</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>98b8566893b5b21083b5f55a7bba10ab</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_department" name="x_1604535_medivue_department" sys_domain="global" view="Default view">dcb8566893b5b21083b5f55a7bba10a6</sys_ui_form>
+            <sys_ui_section caption="Department Information" display_value="Department Information" name="x_1604535_medivue_department" sys_domain="global" view="Default view">d372122c9375b21083b5f55a7bba103e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 17:15:07</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 17:15:07</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>dcb8566893b5b21083b5f55a7bba10ac</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1604535_medivue_department" name="x_1604535_medivue_department" sys_domain="global" view="Default view">dcb8566893b5b21083b5f55a7bba10a6</sys_ui_form>
+            <sys_ui_section caption="Department Details" display_value="Department Details" name="x_1604535_medivue_department" sys_domain="global" view="Default view">d8b8566893b5b21083b5f55a7bba10a4</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 17:15:07</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_1604535_medivue_department</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-12-10 17:15:07</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>dcb8566893b5b21083b5f55a7bba10a6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1604535_medivue_department</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+            <sys_update_name>sys_ui_form_sections_dcb8566893b5b21083b5f55a7bba10a6</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-12-10 17:15:07</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

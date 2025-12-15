@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_policy">
+    <sys_ui_policy action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <conditions/>
+        <description/>
+        <global>true</global>
+        <inherit>false</inherit>
+        <isolate_script>true</isolate_script>
+        <model_id/>
+        <model_table/>
+        <on_load>true</on_load>
+        <order>100</order>
+        <reverse_if_false>true</reverse_if_false>
+        <run_scripts>true</run_scripts>
+        <script_false><![CDATA[function onCondition() {
+
+}]]></script_false>
+        <script_true><![CDATA[function onCondition() {
+function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading) return;
+    
+    var phoneFields = ['primary_contact', 'u_integer_2', 'u_integer_4', 'emergency_contact_phone', 
+                      'guardian_primary_contact', 'guardian_secondary_contact', 'emergency_secondary_phone'];
+    
+    if (!phoneFields.includes(control.getName())) return;
+    
+    // Remove everything except numbers
+    var numbers = newValue.replace(/\D/g, '');
+    
+    // Format with +63 prefix
+    if (numbers.length <= 10) {
+        var formatted = '+63';
+        if (numbers.length > 0) {
+            formatted += ' ' + numbers.slice(0, 3);
+            if (numbers.length > 3) {
+                formatted += ' ' + numbers.slice(3, 6);
+                if (numbers.length > 6) {
+                    formatted += ' ' + numbers.slice(6);
+                }
+            }
+        }
+        g_form.setValue(control.getName(), formatted);
+    }
+}
+}]]></script_true>
+        <set_values/>
+        <short_description>Phone Number Format</short_description>
+        <sys_class_name>sys_ui_policy</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-10 19:43:13</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e46af26893b9b21083b5f55a7bba10ba</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Phone Number Format</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_ui_policy_e46af26893b9b21083b5f55a7bba10ba</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-10 19:43:13</sys_updated_on>
+        <table>x_1604535_medivue_patient</table>
+        <ui_type>0</ui_type>
+        <view/>
+    </sys_ui_policy>
+</record_update>

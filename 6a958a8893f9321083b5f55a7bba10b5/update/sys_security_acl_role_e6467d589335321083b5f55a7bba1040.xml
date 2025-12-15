@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-09 20:06:19</sys_created_on>
+        <sys_id>e6467d589335321083b5f55a7bba1040</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>.x_1604535_medivue.hospital_staff</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_security_acl display_value="x_1604535_medivue_patient">ae467d589335321083b5f55a7bba103f</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_e6467d589335321083b5f55a7bba1040</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-09 20:06:19</sys_updated_on>
+        <sys_user_role display_value="x_1604535_medivue.hospital_staff" name="x_1604535_medivue.hospital_staff">9c6209189371321083b5f55a7bba1088</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

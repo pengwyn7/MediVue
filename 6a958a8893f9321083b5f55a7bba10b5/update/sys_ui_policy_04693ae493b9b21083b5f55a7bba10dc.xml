@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_policy">
+    <sys_ui_policy action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <conditions/>
+        <description/>
+        <global>true</global>
+        <inherit>false</inherit>
+        <isolate_script>true</isolate_script>
+        <model_id/>
+        <model_table/>
+        <on_load>true</on_load>
+        <order>100</order>
+        <reverse_if_false>true</reverse_if_false>
+        <run_scripts>true</run_scripts>
+        <script_false><![CDATA[function onCondition() {
+
+}]]></script_false>
+        <script_true><![CDATA[function onCondition() {
+function onChange(control, oldValue, newValue, isLoading) {
+    if (isLoading) return;
+    
+    if (['first_name', 'middle_name', 'last_name', 'credentials'].includes(control.getName())) {
+        var firstName = g_form.getValue('first_name') || '';
+        var middleName = g_form.getValue('middle_name') || '';
+        var lastName = g_form.getValue('last_name') || '';
+        var credentials = g_form.getValue('credentials') || '';
+        
+        var displayName = 'Dr. ' + firstName;
+        if (middleName) displayName += ' ' + middleName;
+        displayName += ' ' + lastName;
+        if (credentials) displayName += ', ' + credentials;
+        
+        g_form.setValue('display_name', displayName.trim());
+    }
+}
+}]]></script_true>
+        <set_values/>
+        <short_description>Generate Doctor Display Name</short_description>
+        <sys_class_name>sys_ui_policy</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-10 19:39:34</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>04693ae493b9b21083b5f55a7bba10dc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Generate Doctor Display Name</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sys_ui_policy_04693ae493b9b21083b5f55a7bba10dc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-10 19:39:34</sys_updated_on>
+        <table>x_1604535_medivue_doctor</table>
+        <ui_type>0</ui_type>
+        <view/>
+    </sys_ui_policy>
+</record_update>

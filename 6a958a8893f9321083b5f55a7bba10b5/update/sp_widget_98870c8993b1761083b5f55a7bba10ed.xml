@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($scope, $location, $window) {
+  var c = this;
+
+  c.bookAppointment = function() {
+    // Navigate to appointment booking page
+    $location.search('id=sc_cat_item&sys_id=YOUR_APPT_CAT_ITEM_ID'); 
+  };
+
+  c.logSymptoms = function() {
+    // Navigate to symptom logging page/modal
+    alert('Opening Symptom Tracker...');
+    // $location.search('id=medivue_symptom_tracker');
+  };
+
+  c.viewMedicalHistory = function() {
+    alert('Navigating to Medical History...');
+  };
+
+  c.viewAppointmentHistory = function() {
+    alert('Navigating to Appointment History...');
+  };
+
+  c.viewPrescriptions = function() {
+    alert('Navigating to Prescriptions...');
+  };
+  
+  c.viewLabResults = function() {
+    alert('Navigating to Lab Results...');
+  };
+  
+  c.contactSupport = function() {
+     // $location.search('id=medivue_support');
+     alert('Opening Support...');
+  };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dashboard-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: 'Source Sans Pro', sans-serif;
+  color: #333;
+}
+
+/* Header */
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.welcome-text h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 5px;
+}
+
+.date-display {
+  font-size: 15px;
+  color: #718096;
+  margin: 0;
+}
+
+/* Header Nav */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  color: #718096;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+.nav-link:hover { color: #5AA7A7; }
+.nav-link.logout:hover { color: #e53e3e; }
+
+/* Top Row Layout */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Slightly wider cards */
+  gap: 25px;
+  margin-bottom: 40px;
+  align-items: flex-end; /* Align bottom so card heights match visually */
+}
+
+/* 1. Symptom Card */
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border: 1px solid #edf2f7;
+  position: relative;
+  overflow: hidden;
+  height: 120px; /* Fixed height for consistency */
+}
+
+.clickable-card {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clickable-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(90, 167, 167, 0.15);
+  border-color: #5AA7A7;
+}
+
+/* 2. Appointment Wrapper */
+.appointment-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 2px;
+}
+
+.section-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #a0aec0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  visibility: hidden; /* Just spacing placeholder, or make visible if desired */
+}
+
+.action-btn-small {
+  background-color: #5AA7A7;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 6px 14px;
+  box-shadow: 0 2px 4px rgba(90, 167, 167, 0.2);
+  transition: all 0.2s;
+}
+
+.action-btn-small:hover {
+  background-color: #498d8d;
+  transform: translateY(-1px);
+}
+
+/* Card Internals */
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.appointment-card .card-icon { background-color: #e6fffa; color: #38b2ac; }
+.symptom-card .card-icon { background-color: #fff5f5; color: #fc8181; }
+
+.card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #718096;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 4px 0;
+}
+
+.sub-value {
+  font-size: 13px;
+  color: #718096;
+  margin: 0;
+}
+
+.card-arrow { color: #cbd5e0; }
+
+.status-badge {
+  display: inline-block;
+  background-color: #c6f6d5;
+  color: #276749;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 6px;
+  align-self: flex-start;
+}
+
+/* Content Grid */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 900px) {
+  .content-grid { grid-template-columns: 1fr; }
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #4a5568;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Action Grid */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.action-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #edf2f7;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.action-card:hover {
+  border-color: #5AA7A7;
+  color: #5AA7A7;
+  background-color: #f0fdfd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.action-icon-box {
+  width: 44px;
+  height: 44px;
+  background-color: #f7fafc;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #4a5568;
+  transition: all 0.2s;
+}
+
+.action-card:hover .action-icon-box {
+  background-color: #5AA7A7;
+  color: white;
+}
+
+.action-card span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.action-card:hover span { color: #5AA7A7; }
+
+/* Activity List */
+.activity-list {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #edf2f7;
+  height: 100%;
+  min-height: 200px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.activity-item:last-child { border-bottom: none; }
+
+.activity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.activity-icon.appointment { background: #e6fffa; color: #38b2ac; }
+.activity-icon.lab { background: #ebf8ff; color: #4299e1; }
+.activity-icon.system { background: #faf5ff; color: #805ad5; }
+
+.activity-details { flex: 1; }
+
+.act-title { display: block; font-size: 14px; font-weight: 600; color: #2d3748; }
+.act-desc { display: block; font-size: 13px; color: #718096; margin-top: 2px; }
+.activity-time { font-size: 11px; color: #a0aec0; white-space: nowrap; }
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #a0aec0;
+  font-size: 14px;
+  min-height: 150px;
+}
+.empty-state i { font-size: 24px; color: #cbd5e0; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>medivue_patient_dashboard</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>MediVue Patient Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.today = new GlideDate().getDisplayValue();
+  data.patientName = gs.getUser().getFirstName();
+  data.activities = [];
+  data.nextAppointment = null;
+  data.newResultsCount = 0;
+
+  var userId = gs.getUserID();
+  
+  // 1. Get Patient Record
+  var patientGR = new GlideRecord('x_1604535_medivue_patient');
+  if (patientGR.get('user', userId)) {
+    data.patientName = patientGR.first_name.toString();
+    var patientSysId = patientGR.getUniqueValue();
+
+    // 2. Get Next Appointment
+    var appt = new GlideRecord('x_1604535_medivue_appointment_request');
+    appt.addQuery('patient', patientSysId);
+    appt.addQuery('requested_slot', '>=', new GlideDateTime());
+    appt.orderBy('requested_slot');
+    appt.setLimit(1);
+    appt.query();
+    
+    if (appt.next()) {
+      var gdt = new GlideDateTime(appt.requested_slot);
+      data.nextAppointment = {
+        date: gdt.getDate().getDisplayValue(),
+        time: gdt.getTime().getDisplayValue().substring(0, 5), // Simple time format
+        doctor: appt.doctor.getDisplayValue() || 'Pending Assignment',
+        status: appt.status.getDisplayValue()
+      };
+      
+      // Add to activity list
+      data.activities.push({
+        type: 'appointment',
+        icon: 'fa-calendar',
+        title: 'Upcoming Appointment',
+        desc: 'Visit with ' + (appt.doctor.getDisplayValue() || 'Doctor'),
+        time: 'Upcoming'
+      });
+    }
+
+    // 3. Get Recent Lab Orders (Last 5)
+    var lab = new GlideRecord('x_1604535_medivue_lab_order');
+    lab.addQuery('patient', patientSysId);
+    lab.orderByDesc('sys_updated_on');
+    lab.setLimit(5);
+    lab.query();
+    
+    while (lab.next()) {
+      if (lab.result_status.toString() === 'completed') {
+         // Logic for 'new' results could be refined
+         data.newResultsCount++;
+      }
+      
+      data.activities.push({
+        type: 'lab',
+        icon: 'fa-flask',
+        title: 'Lab Order: ' + lab.test_type.getDisplayValue(),
+        desc: 'Status: ' + lab.result_status.getDisplayValue(),
+        time: lab.sys_updated_on.toString().substring(0, 10)
+      });
+    }
+  } else {
+    // If not a patient (e.g. admin testing), show dummy data or empty
+    data.activities.push({
+        type: 'system',
+        icon: 'fa-info-circle',
+        title: 'Profile incomplete',
+        desc: 'Please contact admin to link your user to a patient record.',
+        time: 'Now'
+    });
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 19:57:44</sys_created_on>
+        <sys_id>98870c8993b1761083b5f55a7bba10ed</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>MediVue Patient Dashboard</sys_name>
+        <sys_package display_value="MediVue" source="x_1604535_medivue">6a958a8893f9321083b5f55a7bba10b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MediVue">6a958a8893f9321083b5f55a7bba10b5</sys_scope>
+        <sys_update_name>sp_widget_98870c8993b1761083b5f55a7bba10ed</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 20:13:26</sys_updated_on>
+        <template><![CDATA[<div class="dashboard-container">
+  
+  <!-- Header with Nav Links (Button Removed) -->
+  <div class="dash-header">
+    <div class="welcome-text">
+      <h1>Hello, {{c.data.patientName}}</h1>
+      <p class="date-display">{{c.data.today}}</p>
+    </div>
+    
+    <div class="header-nav">
+      <!-- Profile, Support, Logout -->
+      <a href="?id=user_profile" class="nav-link"><i class="fa fa-user-circle"></i> Profile</a>
+      <a href="javascript:void(0)" ng-click="c.contactSupport()" class="nav-link"><i class="fa fa-question-circle"></i> Support</a>
+      <a href="/logout.do" class="nav-link logout"><i class="fa fa-sign-out"></i> Log Out</a>
+    </div>
+  </div>
+
+  <!-- Top Row: Log Symptoms (Left) & Next Appointment (Right) -->
+  <div class="stats-row">
+    
+    <!-- 1. Log Symptoms Card -->
+    <div class="stat-card symptom-card clickable-card" ng-click="c.logSymptoms()">
+      <div class="card-icon"><i class="fa fa-heartbeat"></i></div>
+      <div class="card-info">
+        <span class="label">Daily Check-in</span>
+        <h3 class="value">Log Symptoms</h3>
+        <p class="sub-value">Track how you're feeling today</p>
+      </div>
+      <div class="card-arrow"><i class="fa fa-chevron-right"></i></div>
+    </div>
+
+    <!-- 2. Next Appointment Container (with Button Above) -->
+    <div class="appointment-wrapper">
+      <div class="section-header-row">
+         <span class="section-label">Upcoming</span>
+         <button class="btn btn-sm btn-primary action-btn-small" ng-click="c.bookAppointment()">
+            <i class="fa fa-plus"></i> Book Appointment
+         </button>
+      </div>
+      
+      <div class="stat-card appointment-card">
+        <div class="card-icon"><i class="fa fa-calendar"></i></div>
+        <div class="card-info" ng-if="c.data.nextAppointment">
+          <span class="label">Next Appointment</span>
+          <h3 class="value">{{c.data.nextAppointment.date}}</h3>
+          <p class="sub-value">{{c.data.nextAppointment.time}} with {{c.data.nextAppointment.doctor}}</p>
+          <span class="badge status-badge">{{c.data.nextAppointment.status}}</span>
+        </div>
+        <div class="card-info" ng-if="!c.data.nextAppointment">
+          <span class="label">Next Appointment</span>
+          <h3 class="value">No upcoming visits</h3>
+          <p class="sub-value">Schedule a check-up</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="content-grid">
+    
+    <!-- Quick Actions -->
+    <div class="content-section">
+      <h3 class="section-title">Quick Actions</h3>
+      <div class="action-grid">
+        
+        <div class="action-card" ng-click="c.viewMedicalHistory()">
+          <div class="action-icon-box"><i class="fa fa-history"></i></div>
+          <span>Medical History</span>
+        </div>
+
+        <div class="action-card" ng-click="c.viewAppointmentHistory()">
+          <div class="action-icon-box"><i class="fa fa-calendar-check-o"></i></div>
+          <span>Appointment History</span>
+        </div>
+
+        <div class="action-card" ng-click="c.viewPrescriptions()">
+          <div class="action-icon-box"><i class="fa fa-medkit"></i></div>
+          <span>Prescriptions</span>
+        </div>
+
+        <div class="action-card" ng-click="c.viewLabResults()">
+          <div class="action-icon-box"><i class="fa fa-flask"></i></div>
+          <span>Lab Results</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="content-section">
+      <h3 class="section-title">Recent Activity</h3>
+      <div class="activity-list">
+        <div class="activity-item" ng-repeat="item in c.data.activities">
+          <div class="activity-icon" ng-class="item.type">
+            <i class="fa" ng-class="item.icon"></i>
+          </div>
+          <div class="activity-details">
+            <span class="act-title">{{item.title}}</span>
+            <span class="act-desc">{{item.desc}}</span>
+          </div>
+          <div class="activity-time">{{item.time}}</div>
+        </div>
+        <div class="empty-state" ng-if="c.data.activities.length == 0">
+          <i class="fa fa-check-circle-o mb-2"></i>
+          <p>No recent activity</p>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>98870c8993b1761083b5f55a7bba10ed</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-11 19:57:44</sys_created_on>
+        <sys_id>dc87488d93b1761083b5f55a7bba106e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-11 19:57:44</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

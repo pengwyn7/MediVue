@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="af0bb7089379721083b5f55a7bba10fb" label="Doctor" max_length="40" name="x_1604535_medivue_doctor" type="collection">
+        <element label="Office Location" max_length="40" name="office_location" type="string"/>
+        <element default="True" label="Accepting New Patients" max_length="40" name="accepting_new_patients" type="boolean"/>
+        <element label="Department" mandatory="true" max_length="32" name="department" reference="x_1604535_medivue_department" type="reference"/>
+        <element display="true" label="Display Name" max_length="40" name="display_name" read_only="true" type="string"/>
+        <element label="Email" max_length="40" name="email" type="string"/>
+        <element label="Doctor ID" mandatory="true" max_length="40" name="doctor_id" type="string"/>
+        <element choice="3" label="Specialty" max_length="40" name="specialty" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Family Medicine" sequence="1" value="family_medicine"/>
+                <element inactive_on_update="false" label="Radiology - Radiation Oncology" sequence="9" value="radiology_radiation_oncology"/>
+                <element inactive_on_update="false" label="Obstetrics &amp; Gynecology" sequence="7" value="obstetrics_gynecology"/>
+                <element inactive_on_update="false" label="Pediatrics" sequence="5" value="pediatrics"/>
+                <element inactive_on_update="false" label="Peripheral Vascular &amp; Transplant" sequence="13" value="peripheral_vascular_transplant"/>
+                <element inactive_on_update="false" label="Internal Medicine" sequence="3" value="internal_medicine"/>
+                <element inactive_on_update="false" label="Thoracic &amp; Cardiovascular" sequence="11" value="thoracic_cardiovascular"/>
+                <element inactive_on_update="false" label="Dentistry" sequence="0" value="dentistry"/>
+                <element inactive_on_update="false" label="Ophtalmology" sequence="4" value="ophtalmology"/>
+                <element inactive_on_update="false" label="Plastic &amp; Reconstructive Surgery" sequence="12" value="plastic_reconstructive_surgery"/>
+                <element inactive_on_update="false" label="General Surgery" sequence="2" value="general_surgery"/>
+                <element inactive_on_update="false" label="EENT" sequence="10" value="eent"/>
+                <element inactive_on_update="false" label="Urology" sequence="8" value="urology"/>
+                <element inactive_on_update="false" label="Orthopedics" sequence="6" value="orthopedics"/>
+                <element inactive_on_update="false" label="Neuro-Surgery" sequence="14" value="neuro_surgery"/>
+            </choice>
+        </element>
+        <element label="Last Name" mandatory="true" max_length="40" name="last_name" type="string"/>
+        <element label="First Name" mandatory="true" max_length="40" name="first_name" type="string"/>
+        <element label="Availability Template" mandatory="true" max_length="40" name="availability_template" type="string"/>
+        <element label="Phone" mandatory="true" max_length="13" name="phone" type="string"/>
+        <element label="Credentials" mandatory="true" max_length="40" name="credentials" type="string"/>
+        <element label="Middle Name" max_length="40" name="middle_name" type="string"/>
+        <element choice="3" default="active" label="Status" mandatory="true" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="On Leave" sequence="1" value="on_leave"/>
+                <element inactive_on_update="false" label="Inactive" sequence="2" value="inactive"/>
+                <element inactive_on_update="false" label="Active" sequence="0" value="active"/>
+            </choice>
+        </element>
+        <element label="User" max_length="32" name="user" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

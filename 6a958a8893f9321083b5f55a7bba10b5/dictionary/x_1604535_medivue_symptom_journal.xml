@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="511a0c9493f9721083b5f55a7bba1081" label="Symptom Journal" max_length="40" name="x_1604535_medivue_symptom_journal" type="collection">
+        <element label="Description" max_length="40" name="notes" type="journal"/>
+        <element choice="3" label="AI Severity Level" max_length="40" name="ai_severity_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="4" sequence="3" value="4"/>
+                <element inactive_on_update="false" label="10" sequence="9" value="10"/>
+                <element inactive_on_update="false" label="8" sequence="7" value="8"/>
+                <element inactive_on_update="false" label="6" sequence="5" value="6"/>
+                <element inactive_on_update="false" label="1" sequence="0" value="1"/>
+                <element inactive_on_update="false" label="2" sequence="1" value="2"/>
+                <element inactive_on_update="false" label="7" sequence="6" value="7"/>
+                <element inactive_on_update="false" label="5" sequence="4" value="5"/>
+                <element inactive_on_update="false" label="9" sequence="8" value="9"/>
+                <element inactive_on_update="false" label="3" sequence="2" value="3"/>
+            </choice>
+        </element>
+        <element choice="3" label="Progress Status" max_length="40" name="progress_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Worsening" sequence="2" value="worsening"/>
+                <element inactive_on_update="false" label="Unchanged" sequence="1" value="unchanged"/>
+                <element inactive_on_update="false" label="Improving" sequence="0" value="improving"/>
+            </choice>
+        </element>
+        <element label="Photo Attachment" max_length="40" name="photo_attachment" type="file_attachment"/>
+        <element label="Entry Date" max_length="255" name="entry_date" type="glide_date_time"/>
+        <element label="Trigger Factors" max_length="40" name="trigger_factors" type="string"/>
+        <element label="Follow-up Needed" max_length="40" name="follow_up_needed" type="data_structure"/>
+        <element label="Follow Up Reminder" max_length="40" name="follow_up_reminder" type="data_structure"/>
+        <element label="AI Analysis" max_length="40" name="ai_analysis" type="string"/>
+        <element label="Alert generated" max_length="40" name="alert_generated" type="data_structure"/>
+        <element label="Patient" max_length="32" name="patient" reference="x_1604535_medivue_patient" type="reference"/>
+        <element label="AI Suggestions" max_length="40" name="ai_suggestions" type="string"/>
+        <element label="Self Care Tips" max_length="40" name="self_care_tips" type="string"/>
+        <element label="Primary Symptom" max_length="40" name="primary_symptom" type="string"/>
+        <element choice="3" label="Severity" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="9" sequence="8" value="9"/>
+                <element inactive_on_update="false" label="7" sequence="6" value="7"/>
+                <element inactive_on_update="false" label="4" sequence="3" value="4"/>
+                <element inactive_on_update="false" label="2" sequence="1" value="2"/>
+                <element inactive_on_update="false" label="6" sequence="5" value="6"/>
+                <element inactive_on_update="false" label="3" sequence="2" value="3"/>
+                <element inactive_on_update="false" label="10" sequence="9" value="10"/>
+                <element inactive_on_update="false" label="8" sequence="7" value="8"/>
+                <element inactive_on_update="false" label="5" sequence="4" value="5"/>
+                <element inactive_on_update="false" label="1" sequence="0" value="1"/>
+            </choice>
+        </element>
+        <element label="Related Previous Log" max_length="32" name="related_to_previous_log" reference="x_1604535_medivue_symptom_journal" type="reference"/>
+        <element choice="3" label="Suggestions Feedback" max_length="40" name="suggestions_feedback" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Did Not Help" sequence="2" value="did_not_help"/>
+                <element inactive_on_update="false" label="Helped" sequence="0" value="helped"/>
+                <element inactive_on_update="false" label="Somewhat Helped" sequence="1" value="somewhat_helped"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="patient"/>
+        </index>
+        <index name="index2">
+            <element name="related_to_previous_log"/>
+        </index>
+    </element>
+</database>
